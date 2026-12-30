@@ -1,0 +1,155 @@
+
+> release:gate
+> node --test tests/release-gate.test.js
+
+TAP version 13
+# Subtest: G1 rejects broken JSON and arrays without disrupting booking
+    # Subtest: POST create rejects incomplete object
+    ok 1 - POST create rejects incomplete object
+      ---
+      duration_ms: 288.3
+      type: 'test'
+      ...
+    # Subtest: POST create rejects array
+    ok 2 - POST create rejects array
+      ---
+      duration_ms: 264.4688
+      type: 'test'
+      ...
+    # Subtest: PATCH cancel rejects incomplete object
+    ok 3 - PATCH cancel rejects incomplete object
+      ---
+      duration_ms: 256.1821
+      type: 'test'
+      ...
+    # Subtest: PATCH cancel rejects array
+    ok 4 - PATCH cancel rejects array
+      ---
+      duration_ms: 255.3233
+      type: 'test'
+      ...
+    # Subtest: PATCH reschedule rejects incomplete object
+    ok 5 - PATCH reschedule rejects incomplete object
+      ---
+      duration_ms: 255.7752
+      type: 'test'
+      ...
+    # Subtest: PATCH reschedule rejects array
+    ok 6 - PATCH reschedule rejects array
+      ---
+      duration_ms: 244.4486
+      type: 'test'
+      ...
+    # Subtest: POST cancel rejects incomplete object
+    ok 7 - POST cancel rejects incomplete object
+      ---
+      duration_ms: 245.6769
+      type: 'test'
+      ...
+    # Subtest: POST cancel rejects array
+    ok 8 - POST cancel rejects array
+      ---
+      duration_ms: 241.064
+      type: 'test'
+      ...
+    # Subtest: PATCH cancel accepts an empty body
+    ok 9 - PATCH cancel accepts an empty body
+      ---
+      duration_ms: 228.4667
+      type: 'test'
+      ...
+    1..9
+ok 1 - G1 rejects broken JSON and arrays without disrupting booking
+  ---
+  duration_ms: 2283.2867
+  type: 'test'
+  ...
+# Subtest: G2 enforces a 16 KiB UTF-8 request limit
+    # Subtest: POST create with 16384 bytes
+    ok 1 - POST create with 16384 bytes
+      ---
+      duration_ms: 242.6515
+      type: 'test'
+      ...
+    # Subtest: POST create with 16385 bytes
+    ok 2 - POST create with 16385 bytes
+      ---
+      duration_ms: 246.2194
+      type: 'test'
+      ...
+    # Subtest: PATCH cancel with 16384 bytes
+    ok 3 - PATCH cancel with 16384 bytes
+      ---
+      duration_ms: 232.5341
+      type: 'test'
+      ...
+    # Subtest: PATCH cancel with 16385 bytes
+    ok 4 - PATCH cancel with 16385 bytes
+      ---
+      duration_ms: 239.7804
+      type: 'test'
+      ...
+    # Subtest: PATCH reschedule with 16384 bytes
+    ok 5 - PATCH reschedule with 16384 bytes
+      ---
+      duration_ms: 239.9651
+      type: 'test'
+      ...
+    # Subtest: PATCH reschedule with 16385 bytes
+    ok 6 - PATCH reschedule with 16385 bytes
+      ---
+      duration_ms: 242.4795
+      type: 'test'
+      ...
+    # Subtest: POST create with 16385 bytes sent in chunks
+    ok 7 - POST create with 16385 bytes sent in chunks
+      ---
+      duration_ms: 264.9982
+      type: 'test'
+      ...
+    1..7
+ok 2 - G2 enforces a 16 KiB UTF-8 request limit
+  ---
+  duration_ms: 1710.1183
+  type: 'test'
+  ...
+# Subtest: G3 uses Vietnam time in every server time zone
+    # Subtest: UTC
+    ok 1 - UTC
+      ---
+      duration_ms: 290.4242
+      type: 'test'
+      ...
+    # Subtest: America/Los_Angeles
+    ok 2 - America/Los_Angeles
+      ---
+      duration_ms: 294.2622
+      type: 'test'
+      ...
+    # Subtest: Asia/Ho_Chi_Minh
+    ok 3 - Asia/Ho_Chi_Minh
+      ---
+      duration_ms: 300.2745
+      type: 'test'
+      ...
+    1..3
+ok 3 - G3 uses Vietnam time in every server time zone
+  ---
+  duration_ms: 886.0637
+  type: 'test'
+  ...
+# Subtest: G4 preserves booking records through conflicts, changes and cancellation
+ok 4 - G4 preserves booking records through conflicts, changes and cancellation
+  ---
+  duration_ms: 293.975
+  type: 'test'
+  ...
+1..4
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5274.2978
