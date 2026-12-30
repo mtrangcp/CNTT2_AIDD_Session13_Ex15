@@ -34,6 +34,7 @@ const MIME_TYPES = {
 };
 
 const send = (response, status, body) => {
+  if (status === 413) response.setHeader('connection', 'close');
   response.writeHead(status, {'content-type': 'application/json; charset=utf-8'});
   response.end(JSON.stringify(body));
 };
